@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>E-Waste Collection & Pickup System (Prototype)</title>
+    <link rel="stylesheet" href="styles.css" />
+
+
+</head>
+<body>
+<div id="app">
+    <header class="topbar">
+        <div class="brand">♻️ E-Waste Collection & Pickup System</div>
+        <div id="user-info" class="user-info"></div>
+    </header>
+
+    <main id="main"></main>
+
+    <footer class="footer">
+        <small>Prototype for Software Engineering project — local demo only.</small>
+    </footer>
+</div>
+
+<template id="role-selection-tpl">
+    <section class="center-card">
+        <h2>Choose Role</h2>
+        <div class="roles">
+            <button class="role-btn" data-role="citizen">Citizen</button>
+            <button class="role-btn" data-role="agent">Collection Agent</button>
+            <button class="role-btn" data-role="recycler">Recycler</button>
+            <button class="role-btn" data-role="admin">Admin</button>
+        </div>
+    </section>
+</template>
+
+<template id="citizen-auth-tpl">
+    <section class="card">
+        <h2>Citizen — Register / Login</h2>
+        <label>Name<input id="input-name" placeholder="Your full name" /></label>
+        <label>Phone<input id="input-phone" placeholder="+91..." /></label>
+        <label>Address<input id="input-address" placeholder="Street, City, PIN" /></label>
+        <label>Email<input id="input-email" placeholder="optional email" /></label>
+        <div class="row">
+            <button id="btn-register">Register & Login</button>
+            <button id="btn-as-guest">Continue as Guest</button>
+        </div>
+    </section>
+</template>
+
+<template id="citizen-dashboard-tpl">
+    <section class="dashboard">
+        <h2>Citizen Dashboard</h2>
+        <div class="actions">
+            <button id="nav-request">Request Pickup</button>
+            <button id="nav-track">Track Pickup</button>
+            <button id="nav-notifs">Notifications (<span id="notif-count">0</span>)</button>
+            <button id="btn-logout-small" class="danger">Logout</button>
+        </div>
+
+        <div id="recent-activity" class="card">
+            <h3>Recent Activity</h3>
+            <ul id="activity-list" class="list"></ul>
+        </div>
+    </section>
+</template>
+
+<template id="request-pickup-tpl">
+    <section class="card">
+        <h2>Request Pickup</h2>
+        <label>Waste Type<select id="waste-type">
+            <option>Old Phones</option>
+            <option>Old Laptops</option>
+            <option>Batteries</option>
+            <option>Cables & Chargers</option>
+            <option>Household Electronics</option>
+        </select></label>
+        <label>Quantity<input id="qty" type="number" min="1" value="1" /></label>
+        <label>Pickup Address<textarea id="pickup-address" rows="2"></textarea></label>
+        <div class="row">
+            <button id="submit-request">Submit Request</button>
+            <button id="back-dashboard">Back</button>
+        </div>
+    </section>
+</template>
+
+
+<template id="track-pickup-tpl">
+    <section class="card">
+        <h2>Track Pickup</h2>
+        <div id="track-body"></div>
+        <div class="row">
+            <button id="back-dashboard3">Back</button>
+        </div>
+    </section>
+</template>
+
+<template id="notifications-tpl">
+    <section class="card">
+        <h2>Notifications</h2>
+        <ul id="notifications-list" class="list"></ul>
+        <div class="row">
+            <button id="back-dashboard4">Back</button>
+        </div>
+    </section>
+</template>
+
+<!-- Agent templates -->
+<template id="agent-login-tpl">
+    <section class="card">
+        <h2>Agent Login</h2>
+        <label>Agent ID<input id="agent-id" /></label>
+        <div class="row">
+            <button id="agent-login-btn">Login</button>
+        </div>
+    </section>
+</template>
+
+<template id="agent-dashboard-tpl">
+    <section class="dashboard">
+        <h2>Agent Dashboard</h2>
+        <div class="actions">
+            <button id="agent-refresh">Refresh</button>
+            <button id="agent-logout" class="danger">Logout</button>
+        </div>
+        <div class="card">
+            <h3>Assigned Pickups</h3>
+            <ul id="agent-list" class="list"></ul>
+        </div>
+    </section>
+</template>
+
+<!-- Recycler templates -->
+<template id="recycler-login-tpl">
+    <section class="card">
+        <h2>Recycler Login</h2>
+        <label>Recycler ID<input id="recycler-id" /></label>
+        <div class="row">
+            <button id="recycler-login-btn">Login</button>
+        </div>
+    </section>
+</template>
+
+<template id="recycler-dashboard-tpl">
+    <section class="dashboard">
+        <h2>Recycler Dashboard</h2>
+        <div class="actions">
+            <button id="recycler-refresh">Refresh</button>
+            <button id="recycler-logout" class="danger">Logout</button>
+        </div>
+        <div class="card">
+            <h3>Incoming from Agents</h3>
+            <ul id="recycler-list" class="list"></ul>
+        </div>
+    </section>
+</template>
+
+<!-- Admin templates -->
+<template id="admin-login-tpl">
+    <section class="card">
+        <h2>Admin Login</h2>
+        <label>Admin Key<input id="admin-key" /></label>
+        <div class="row">
+            <button id="admin-login-btn">Login</button>
+        </div>
+    </section>
+</template>
+
+<template id="admin-dashboard-tpl">
+    <section class="dashboard">
+        <h2>Admin Dashboard</h2>
+        <div class="actions">
+            <button id="admin-refresh">Refresh</button>
+            <button id="admin-logout" class="danger">Logout</button>
+        </div>
+
+        <div class="card">
+            <div class="admin-cards">
+                <div class="stat-card">Total Requests <div id="stat-total">0</div></div>
+                <div class="stat-card">Pending <div id="stat-pending">0</div></div>
+                <div class="stat-card">Completed <div id="stat-completed">0</div></div>
+                <div class="stat-card">Recycled <div id="stat-recycled">0</div></div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>All Requests</h3>
+            <ul id="admin-requests" class="list"></ul>
+        </div>
+    </section>
+</template>
+<script src="app.js"></script>
+</body>
+</html>

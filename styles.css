@@ -1,0 +1,45 @@
+:root{
+    --green-900:#004D40;
+    --green-700:#00796B;
+    --green-200:#C8E6C9;
+    --accent:#009688;
+    --bg:#f6fbf9;
+    --card:#ffffff;
+    --muted:#666;
+}
+*{box-sizing:border-box;font-family:Inter,system-ui,Arial,Helvetica,sans-serif}
+body{margin:0;background:var(--bg);color:#111}
+.topbar{display:flex;justify-content:space-between;align-items:center;padding:12px 20px;background:linear-gradient(90deg,var(--green-700),var(--green-900));color:#fff}
+.brand{font-weight:700}
+.user-info{font-size:14px}
+.main{padding:20px}
+.center-card{max-width:520px;margin:32px auto;padding:20px;background:var(--card);border-radius:8px;box-shadow:0 6px 18px rgba(0,0,0,0.06);text-align:center}
+.card{max-width:900px;margin:20px auto;padding:18px;background:var(--card);border-radius:8px;box-shadow:0 6px 18px rgba(0,0,0,0.06)}
+.dashboard{max-width:1000px;margin:20px auto}
+
+.roles{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:12px}
+.role-btn{padding:12px 18px;border-radius:8px;border:0;background:var(--green-700);color:white;cursor:pointer}
+.role-btn:hover{opacity:.95}
+
+label{display:block;margin:8px 0;color:var(--muted)}
+input,select,textarea{width:100%;padding:10px;border-radius:6px;border:1px solid #e6ece8;background:#fff}
+.row{display:flex;gap:10px;margin-top:12px}
+.row .danger{background:#c62828;color:#fff;padding:8px 12px;border-radius:6px;border:0}
+button{cursor:pointer;padding:10px 14px;border-radius:6px;border:0;background:var(--accent);color:white}
+button:hover{opacity:.95}
+
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.list{list-style:none;padding:0;margin:0}
+.list li{padding:10px;border-bottom:1px dashed #eee;display:flex;justify-content:space-between;align-items:center}
+.slot-list{display:flex;flex-direction:column;gap:8px}
+.slot-card{padding:10px;border-radius:6px;border:1px solid #eaeaea;background:var(--green-200);display:flex;justify-content:space-between;align-items:center}
+.stat-card{display:inline-block;padding:12px;width:150px;text-align:center;border-radius:8px;background:#fff;box-shadow:0 3px 8px rgba(0,0,0,0.04)}
+.admin-cards{display:flex;gap:10px;flex-wrap:wrap}
+.small{font-size:13px;color:#777;margin-top:10px}
+.center{display:flex;justify-content:center;align-items:center}
+
+.footer{padding:10px;text-align:center;color:#444;background:transparent;border-top:1px solid rgba(0,0,0,0.03)}
+@media (max-width:700px){
+    .stat-card{width:calc(50% - 10px)}
+    .card{padding:12px}
+}
